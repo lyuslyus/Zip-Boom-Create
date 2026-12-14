@@ -1,10 +1,15 @@
 # Zip-Boom-Create
-Zip Boom 
 
-Run:
-python ZIPBOOM.py --file-size (size) --name (name,default:ZIP-BOOM-FINAL) --type (type,default:7z)  
+Creates a small, size-bounded ZIP archive for testing ZIP handling.
 
-final size ≈ size * 9.5GB 
+Requires Python 3.13.15. No third-party packages are needed.
 
-good luck
-=)
+```sh
+python ZIPBOOM.py --file-size 1048576 --name sample
+```
+
+This creates `sample.zip` containing a single uncompressed `test-data.bin`
+file of the requested size in bytes. The configurable
+`MAX_TEST_FILE_SIZE_BYTES` limit in `ZIPBOOM.py` defaults to 10 MiB and cannot
+exceed the built-in 50 MiB safety ceiling. The script does not create nested
+archives or compression-amplified files.
